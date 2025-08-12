@@ -1,0 +1,25 @@
+{
+  "name": "Speedz",
+  "description": "Control video speed, skip, rewind directly in popup",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "index.html"
+  },
+  "permissions": ["scripting", "tabs", "activeTab"],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "*://*.coursera.org/*",
+    "*://*.udemy.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.coursera.org/*",
+        "*://*.udemy.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
